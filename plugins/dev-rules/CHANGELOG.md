@@ -5,6 +5,14 @@ this file.
 
 ## [2.3.6] - 2026-11-29
 
+### Added
+
+- New KD-20: a parameter is never a `suspend` function type, with or without a receiver;
+  take an interface or class with a `suspend` function.
+- New KD-21: a lambda parameter whose name cannot say what it does and returns becomes an
+  interface or class. Used within one class it may stay, with its KDoc stating what it
+  returns.
+
 ### Changed
 
 - DS-7 covers every set of states that cannot vary independently, not only nullable

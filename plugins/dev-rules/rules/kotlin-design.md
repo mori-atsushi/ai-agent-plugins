@@ -47,6 +47,13 @@ A reader finds a file by predicting its package from what the file does.
   function of the same shape. Define an `interface` (a `fun interface` when it has one
   method) when tests substitute a fake, and a plain class otherwise. A callback used in
   one place stays a lambda, and so do Compose event callbacks such as `onClick`.
+- [KD-20] **A parameter is never a `suspend` function type**, with or without a receiver.
+  It hides whose coroutine runs it and who cancels it; take an `interface` or class with a
+  `suspend` function.
+- [KD-21] **A lambda parameter is named for what it does and what it returns.** When the
+  name cannot say it, as in `requestReview: () -> Boolean` (what does `true` mean?), take an
+  `interface` or class instead. A lambda used within one class may stay if the parameter's
+  KDoc states what it returns.
 - [KD-9] **A serialized name is explicit and stable**, so a rename in code cannot break
   stored data: a serialized enum case has `@SerialName`, and a serialized sealed
   subtype an explicit discriminator.
