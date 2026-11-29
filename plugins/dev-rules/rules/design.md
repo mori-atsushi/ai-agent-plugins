@@ -30,9 +30,11 @@ paths:
   collection, observable state, writer, string builder, or collector for the other
   side to write into. Return a value, or wrap the state in a class with named
   operations and a read-only view.
-- [DS-7] **Mutually exclusive states have one typed representation**: a sealed hierarchy or
-  enum, not several nullable fields of which at most one is set. Independently
-  nullable properties may stay separate.
+- [DS-7] **States that cannot vary independently have one typed representation**: a sealed
+  hierarchy or enum, so an impossible combination cannot be written. This covers nullable
+  fields of which at most one is set, and flags that constrain each other, such as
+  `isLoaded` and `isRefreshing` where refreshing implies loaded: one `Loading`, `Loaded`,
+  `Refreshing` enum. State whose every combination is valid stays separate.
 
 ## Failures
 

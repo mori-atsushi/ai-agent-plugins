@@ -3,6 +3,15 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.3.6] - 2026-11-29
+
+### Changed
+
+- DS-7 covers every set of states that cannot vary independently, not only nullable
+  fields of which at most one is set: flags that constrain each other, such as
+  `isRefreshing` implying `isLoaded`, also become one sealed hierarchy or enum. State
+  whose every combination is valid stays separate.
+
 ## [2.3.5] - 2026-11-28
 
 ### Added
