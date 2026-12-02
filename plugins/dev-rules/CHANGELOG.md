@@ -3,6 +3,14 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.3.7] - 2026-12-02
+
+### Changed
+
+- Harness perspective, item 11 (Skill routing): a skill's `description:` holds only what
+  the skill does and when to use it, because every session loads it. Steps,
+  preconditions, and run-order instructions stay in the body only.
+
 ## [2.3.6] - 2026-11-29
 
 ### Added

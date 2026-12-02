@@ -98,7 +98,9 @@ growth. **Net growth without a replacement is 🟠 High.** State what to cut.
 10. **Conflict and precedence.** Parent, child, and co-loading instructions state
     which one wins when more than one applies.
 11. **Skill routing.** A `description:` says what the skill does and when to use it
-    without taking a nearby skill's triggers.
+    without taking a nearby skill's triggers. Every session loads it, so it holds nothing
+    else: steps, preconditions, and run-order instructions stay in the body only, where a
+    copy cannot drift.
 12. **Portability.** A harness-neutral instruction does not require one tool's
     mechanism; tool-specific mechanics live in that tool's directory.
 
