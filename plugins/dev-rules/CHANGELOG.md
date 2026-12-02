@@ -3,6 +3,15 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.3.8] - 2026-12-02
+
+### Added
+
+- New `swiftui.md` (design perspective, `**/*.swift`). SU-1: a view that loads its state
+  through a model, repository, or service renders through a view that takes plain values.
+  SU-2: a `#Preview` renders that value-taking view with literal values, not the loading
+  view over a stub written only for the preview.
+
 ## [2.3.7] - 2026-12-02
 
 ### Changed
