@@ -1,6 +1,6 @@
 ---
 name: review-plan
-description: Review an implementation plan before coding. Report only by default. Pass `--fix` to apply fixes when the plan is in files. Accept multiple plan paths or ranges. Use for "プランをレビュー", "計画をレビュー", or "plan review".
+description: Review an implementation plan before coding; fix a plan file on request. Use for "プランをレビュー", "計画をレビュー", or "plan review".
 ---
 
 # Review Plan

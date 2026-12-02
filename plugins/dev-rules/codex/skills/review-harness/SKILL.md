@@ -1,6 +1,6 @@
 ---
 name: review-harness
-description: Review harness material for necessity, scope, conflicts, redundancy, actionability, and safety. Report only by default. Pass `--fix` to apply fixes. Pass `branch` for a branch review or file paths/ranges for direct review. Otherwise review uncommitted changes. Use for harness, skill, or rule review.
+description: Review harness material for necessity, scope, conflicts, redundancy, actionability, and safety; fix the findings on request. Use for harness, skill, or rule review.
 ---
 
 # Review Harness

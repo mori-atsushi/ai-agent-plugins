@@ -10,6 +10,8 @@ this file.
 - Harness perspective, item 11 (Skill routing): a skill's `description:` holds only what
   the skill does and when to use it, because every session loads it. Steps,
   preconditions, and run-order instructions stay in the body only.
+- The `review-code`, `review-harness`, and `review-plan` descriptions no longer repeat
+  the argument usage that each skill's body states.
 
 ## [2.3.6] - 2026-11-29
 

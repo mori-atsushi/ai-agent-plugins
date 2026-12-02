@@ -1,6 +1,6 @@
 ---
 name: review-code
-description: "Review code from five perspectives, or a directory's structure from the design perspective; report-only by default. Pass \"--fix\" to fix and verify. Pass \"branch\" for a branch review, or file paths/ranges or directories for direct review; otherwise review uncommitted changes. Triggers: \"polish\", \"ポリッシュ\", \"レビューして修正\", \"review this diff\"."
+description: "Review uncommitted changes, a branch, or selected files from five perspectives, or a directory's structure from the design perspective; fix the findings on request. Triggers: \"polish\", \"ポリッシュ\", \"レビューして修正\", \"review this diff\"."
 argument-hint: "[branch | <file[:line[-end]]>... | <dir>...] [--fix]"
 allowed-tools: Agent, SendMessage, Read, Edit, Write, Bash(dev-rules-root), Bash($CLAUDE_PLUGIN_ROOT/scripts/save-diff.sh*), Bash(python3 $CLAUDE_PLUGIN_ROOT/scripts/package-map.py*), Bash($CLAUDE_PLUGIN_ROOT/scripts/review-record.sh*), Bash(git diff *), Bash(git log *), Bash(git mv *)
 ---

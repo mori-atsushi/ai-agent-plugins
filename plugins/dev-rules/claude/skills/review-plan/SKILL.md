@@ -1,6 +1,6 @@
 ---
 name: review-plan
-description: "Review an implementation plan before coding. Report only by default. Pass \"--fix\" to apply fixes when the plan is in files. Accept multiple plan paths or ranges. Triggers: \"プランをレビュー\", \"計画をレビュー\", \"plan review\"."
+description: "Review an implementation plan before coding; fix a plan file on request. Triggers: \"プランをレビュー\", \"計画をレビュー\", \"plan review\"."
 argument-hint: "[<plan text or file[:line[-end]]>...] [--fix]"
 allowed-tools: Read, Edit, Agent, Bash(dev-rules-root), Bash($CLAUDE_PLUGIN_ROOT/scripts/review-record.sh*)
 ---

@@ -1,6 +1,6 @@
 ---
 name: review-code
-description: Review code from five perspectives, or a directory's structure from the design perspective. Report only by default. Pass `--fix` to fix and verify. Pass `branch` for a branch review, or file paths/ranges or directories for direct review. Otherwise review uncommitted changes. Use for code review, polishing, or "レビューして修正".
+description: Review uncommitted changes, a branch, or selected files from five perspectives, or a directory's structure from the design perspective; fix the findings on request. Use for code review, polishing, or "レビューして修正".
 ---
 
 # Review Code

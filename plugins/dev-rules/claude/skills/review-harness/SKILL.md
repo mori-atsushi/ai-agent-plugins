@@ -1,6 +1,6 @@
 ---
 name: review-harness
-description: "Review harness material for necessity, scope, conflicts, redundancy, actionability, and safety. Report only by default. Pass \"--fix\" to apply fixes. Accept branch or file paths/ranges; otherwise review uncommitted changes. Triggers: \"harnessをレビュー\", \"skillの変更をレビュー\", \"review my harness changes\"."
+description: "Review harness material for necessity, scope, conflicts, redundancy, actionability, and safety; fix the findings on request. Triggers: \"harnessをレビュー\", \"skillの変更をレビュー\", \"review my harness changes\"."
 argument-hint: "[branch | <file[:line[-end]]>...] [--fix]"
 allowed-tools: Agent, Read, Edit, Write, Bash(dev-rules-root), Bash($CLAUDE_PLUGIN_ROOT/scripts/save-diff.sh*), Bash($CLAUDE_PLUGIN_ROOT/scripts/review-record.sh*), Bash(git diff *), Bash(git log *)
 ---
