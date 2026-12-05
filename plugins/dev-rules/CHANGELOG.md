@@ -3,6 +3,13 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.3.9] - 2026-12-05
+
+### Changed
+
+- TS-9: a test file is named for what it covers. A test of another class or function goes
+  in a file named for that one, even when it shares setup with the file at hand.
+
 ## [2.3.8] - 2026-12-02
 
 ### Added

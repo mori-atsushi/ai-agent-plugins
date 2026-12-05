@@ -70,7 +70,9 @@ when one does.
 - [TS-8] **Test-only constructors, factories, and helpers live in test sources**, not
   production code.
 - [TS-9] **Related tests sit together**: a new test goes beside the tests for the same
-  function or scenario, not merely at the end of the file.
+  function or scenario, not merely at the end of the file. A test file is named for
+  what it covers, so a test of another class or function goes in a file named for
+  that one, even when it shares setup with the file at hand.
 
 ## Refactors
 
