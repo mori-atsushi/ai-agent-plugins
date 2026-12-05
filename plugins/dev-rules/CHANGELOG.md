@@ -3,6 +3,15 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.3.10] - 2026-12-06
+
+### Changed
+
+- Review contract: a reviewer notes each rule's ID as it applies it, since `rules.sh`
+  prints paths only, and before returning searches every rule-file path in `grounds`
+  for `- [<ID>]` lines, replacing it with the ID of the rule that backs the finding.
+  `review-record.sh add` rejected whole rounds over such paths.
+
 ## [2.3.9] - 2026-12-05
 
 ### Changed

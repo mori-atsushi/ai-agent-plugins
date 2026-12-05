@@ -23,11 +23,13 @@ file selection, directory map, or implementation plan:
    reviewing project's rules (`.agents/rules/`). Use the description to judge relevance before
    opening a file — skip one only when the description makes it clearly inapplicable
    to the material (e.g. a Compose rule and the material touches no `@Composable`);
-   read every other file the command lists. A perspective's own instruction to read
-   all collected rule files (step 4) overrides this skip allowance. Their order
-   settles nothing but disagreements — **where two contradict, a project rule beats a
-   plugin rule, and among plugin rules the more specific one wins** (`compose-convention`
-   over `general`).
+   read every other file the command lists. The command prints paths only; a rule's
+   ID (`KD-3`) is in the file, on its `- [KD-3]` line, so note the ID of each rule as
+   you apply it — a finding cites that ID, not the path. A perspective's own
+   instruction to read all collected rule files (step 4) overrides this skip
+   allowance. Their order settles nothing but disagreements — **where two contradict,
+   a project rule beats a plugin rule, and among plugin rules the more specific one
+   wins** (`compose-convention` over `general`).
    It printing nothing is normal; the perspective then stands on its own. If you
    cannot run it — no Bash tool, or the command fails — glob `$DEV_RULES_ROOT/rules/`
    and the project's `.agents/rules/`, applying their
@@ -59,7 +61,13 @@ file selection, directory map, or implementation plan:
    proposed design as the change: flag issues with the plan, not with existing code.
 6. Use an objective or specifications block, when supplied, only to judge the change's
    intent. An item tagged `(plan)` shows the intended approach, not a requirement.
-7. Do not edit files. `rules.sh` is the only command you run.
+7. Before you return, check every `grounds` entry that is a path to a rule file (one
+   under `.agents/rules/` or the plugin's `rules/`): search it for `- [<ID>]` lines,
+   e.g. `grep -E '^- \[[A-Z][A-Z0-9]*-[0-9]+\]' <path>`. If it has any, replace the
+   path with the ID of the rule in it that backs the finding; if none of them backs it,
+   drop the entry and cite what does. The caller's record rejects the whole round over
+   one such path.
+8. Do not edit files. `rules.sh` and the step 7 search are the only commands you run.
 
 Return findings as one JSON object per line, in a single fenced `jsonl` block at the end
 of your reply, so the caller records them as given. Any prose before the block is
