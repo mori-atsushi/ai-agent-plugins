@@ -1,5 +1,5 @@
 ---
-description: Jetpack Compose conventions — file layout, parameter order, naming, and recomposition-friendly reads, and previews
+description: Jetpack Compose conventions — file layout, parameter order, naming, and recomposition-friendly reads, effects, and previews
 perspectives:
   - readability
 paths:
@@ -45,6 +45,15 @@ Applies to `@Composable` code only; a path glob cannot narrow further than Kotli
   state change recomposing once is not a concern.
 - [CC-7] **A lambda or function reference is not wrapped in `remember`.** Strong skipping
   already memoizes lambdas keyed by their captures.
+
+## Effects
+
+- [CC-11] **An effect whose body does not suspend is a keyed `SideEffect`, not a
+  `LaunchedEffect`**: `SideEffect(key) { … }` runs once per new key value, inside the
+  apply of the composition that changed it, without starting a coroutine or waiting for a
+  frame. Use `LaunchedEffect` when the body suspends, collects, or launches a coroutine,
+  and `DisposableEffect` when it needs cleanup. Keyed `SideEffect` needs Compose runtime
+  1.13 or later.
 
 ## Previews
 

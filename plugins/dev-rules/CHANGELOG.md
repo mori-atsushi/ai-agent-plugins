@@ -3,6 +3,13 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.3.11] - 2026-12-09
+
+### Added
+
+- CC-11: an effect whose body does not suspend is a keyed `SideEffect`, not a
+  `LaunchedEffect`; it runs in the same apply, with no coroutine or frame of delay.
+
 ## [2.3.10] - 2026-12-06
 
 ### Changed
