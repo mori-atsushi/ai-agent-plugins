@@ -59,7 +59,9 @@ section owns whether a name is accurate.
   performs side effects is named for its role as a service (`…Launcher`, `…Repository`,
   `…Client`, `…Runner`, `…Queue`), not with a name that reads as data or a UI element
   (`…Card`, `…Dialog`, `…Sheet`): a wrapper that starts the Play review flow is
-  `ReviewFlowLauncher`, not `ReviewCard`.
+  `ReviewFlowLauncher`, not `ReviewCard`. A `Boolean` the caller sets to turn a behavior
+  on is named for that switch (`isTipEnabled`), not for an outcome it leads to
+  (`isTipShown`), which reads as a state the code derives from what happened.
 - [DS-26] **A name says what its value means or what its unit does, not where it is
   used**: `hasEditAction`, not `forEditSheet`. A callback named for the event it handles
   (`onClick`), not for the screen that handles it (`onEditSheet`), is not a use site. For
@@ -68,6 +70,10 @@ section owns whether a name is accurate.
 - [DS-12] **A function name describes the operation or its result, not only its input.**
 - [DS-13] **A side-effect-free function is named for the value it returns** (`toSummary()`,
   `withBase(…)`), not with a verb that implies mutation (`change…`, `update…`).
+- [DS-29] **A function whose body calls a repository, store, network, or file dependency
+  is named with a verb that says so** (`load…`, `fetch…`, `read…`, `save…`), not like a
+  pure conversion (`…Of(…)`, `to…()`, a bare noun), which a reader takes as free to call
+  and safe to reorder.
 - [DS-14] **A name follows the project's domain glossary** when one exists.
 - [DS-15] **A name matches its current scope.** A function that changes one field is not
   `updateRecord`; narrowing, splitting, or moving code renames what it touches.

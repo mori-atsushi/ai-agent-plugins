@@ -3,6 +3,24 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.3.12] - 2026-12-10
+
+### Added
+
+- DS-29: a function whose body calls a repository, store, network, or file dependency is
+  named with a verb that says so, not like a pure conversion (`…Of(…)`, `to…()`).
+
+### Changed
+
+- CC-8: a composable that draws something of its own has a preview, a private one
+  through its user's; only a screen-level composable wired to a ViewModel or navigation,
+  or one that only arranges slots, is exempt. The "hard to write or little value"
+  escape is gone.
+- DS-11: a `Boolean` the caller sets to turn a behavior on is named for that switch
+  (`isTipEnabled`), not for an outcome it leads to (`isTipShown`).
+- GN-6: a function that converts or filters a value does no I/O; the read that supplies
+  its input is the caller's, or a function of its own named for that read.
+
 ## [2.3.11] - 2026-12-09
 
 ### Added

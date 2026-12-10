@@ -57,6 +57,9 @@ Applies to `@Composable` code only; a path glob cannot narrow further than Kotli
 
 ## Previews
 
-- [CC-8] **A file includes a preview** unless it is hard to write or adds little value.
+- [CC-8] **A composable that draws something of its own — a card, a row, a banner — has a
+  preview**; a private one is covered by the preview of the composable that uses it.
+  Exempt: a screen-level composable wired to a ViewModel or navigation, and a
+  composable that only arranges slots its callers fill.
 - [CC-9] **A preview is `private` and named `<ComposableName>Preview`**, or
   `<ComposableName><Variant>Preview`.

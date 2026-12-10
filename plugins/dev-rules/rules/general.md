@@ -28,7 +28,9 @@ paths:
   weighted branches use one conditional (`if (cond) X else Y`).
 - [GN-6] **Control flow stays shallow, and a function keeps flow, concrete work, I/O, and
   type conversion in cohesive units.** Extract deeply nested logic or an independent
-  step into a private function — only when it gets a clear name.
+  step into a private function — only when it gets a clear name. A function that
+  converts or filters a value does no I/O: the read that supplies its input happens in
+  the caller, or in a function of its own named for that read.
 - [GN-7] **An expression gets a named value only when inlining hides intent**, such as a
   multi-line condition or a chain of null checks. Short, self-explanatory
   expressions stay inline.
