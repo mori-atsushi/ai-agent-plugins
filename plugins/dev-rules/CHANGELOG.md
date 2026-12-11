@@ -3,6 +3,14 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.3.13] - 2026-12-11
+
+### Added
+
+- DS-30: a field, parameter, or local added beside one holding the same kind of value gets
+  a name that says how the two differ, and the existing one is renamed in the same change
+  when its name no longer says it.
+
 ## [2.3.12] - 2026-12-10
 
 ### Added
