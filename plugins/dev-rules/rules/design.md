@@ -77,6 +77,11 @@ section owns whether a name is accurate.
 - [DS-14] **A name follows the project's domain glossary** when one exists.
 - [DS-15] **A name matches its current scope.** A function that changes one field is not
   `updateRecord`; narrowing, splitting, or moving code renames what it touches.
+- [DS-30] **A name added beside one holding the same kind of value says how the two
+  differ**, such as where a position is counted from or which unit a size is in. This
+  covers a field, parameter, or local. When the existing name does not say how it differs
+  from the new one, rename it in the same change: not `absoluteOffset` beside `offset`,
+  but `offsetInFile` beside `offsetInLine`.
 
 ## Parallel structure
 
