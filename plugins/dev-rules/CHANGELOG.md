@@ -3,6 +3,13 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.3.14] - 2026-12-12
+
+### Added
+
+- KD-22: a value fixed per enum entry is a constructor property of the enum, not a `when`
+  over its entries in a separate function; a mapping another layer owns stays in that layer.
+
 ## [2.3.13] - 2026-12-11
 
 ### Added
