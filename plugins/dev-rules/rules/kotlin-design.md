@@ -57,6 +57,10 @@ A reader finds a file by predicting its package from what the file does.
 - [KD-9] **A serialized name is explicit and stable**, so a rename in code cannot break
   stored data: a serialized enum case has `@SerialName`, and a serialized sealed
   subtype an explicit discriminator.
+- [KD-22] **A value fixed per enum entry is a constructor property of the enum**, not a
+  `when` over its entries in a separate function, so the value is read where the entry is
+  declared. A mapping another layer owns, such as a domain enum's UI label or icon, stays
+  a `when` in that layer.
 
 ## Function contracts
 
