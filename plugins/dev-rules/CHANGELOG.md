@@ -3,6 +3,14 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.3.15] - 2026-12-13
+
+### Added
+
+- CD-8: three or more callbacks for the same component or item that a composable only hands
+  down to a child become one sealed action callback; the drawing child and callbacks for
+  different components keep separate lambdas.
+
 ## [2.3.14] - 2026-12-12
 
 ### Added

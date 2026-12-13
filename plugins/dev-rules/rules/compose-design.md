@@ -20,6 +20,13 @@ Applies to `@Composable` code only; a path glob cannot narrow further than Kotli
 - [CD-2] **A UI composable receives `State`, not a `Flow`.** Collect the `Flow` before the UI
   boundary. `remember*State` factories and `LaunchedEffect`/`DisposableEffect` may
   take a `Flow`.
+- [CD-8] **Related callbacks that pass through a layer become one action.** When a
+  composable takes three or more callbacks that act on the same component or item (a
+  banner's open, dismiss, and secondary taps; a list item's menu entries) and only hands
+  them down to a child, take one `onXAction: (XAction) -> Unit` over a sealed `XAction`
+  instead, so a new action adds a subtype rather than a parameter on every layer. The child
+  that draws them may keep separate lambdas, such as `onClick` and `onLongClick`, per KD-7.
+  Callbacks for different components, such as `onBack` and `onOpenSettings`, stay separate.
 
 ## Logic, position, and size
 
