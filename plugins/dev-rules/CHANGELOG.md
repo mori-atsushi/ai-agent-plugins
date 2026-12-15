@@ -3,6 +3,18 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.4.0] - 2026-12-15
+
+### Added
+
+- `rules/persistence.md`: PS-1, never delete, reset, or overwrite stored data to recover
+  from a failure; PS-2, stop the work that depends on unreadable stored data rather than
+  continue with a fallback; PS-3, a write leaves the old state or the new one.
+
+### Changed
+
+- AN-2 moved to PS-4 and KD-9 to PS-5, generalized beyond Android and Kotlin.
+
 ## [2.3.15] - 2026-12-13
 
 ### Added
