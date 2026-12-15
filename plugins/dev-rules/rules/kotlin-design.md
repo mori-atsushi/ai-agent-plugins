@@ -54,9 +54,6 @@ A reader finds a file by predicting its package from what the file does.
   name cannot say it, as in `requestReview: () -> Boolean` (what does `true` mean?), take an
   `interface` or class instead. A lambda used within one class may stay if the parameter's
   KDoc states what it returns.
-- [KD-9] **A serialized name is explicit and stable**, so a rename in code cannot break
-  stored data: a serialized enum case has `@SerialName`, and a serialized sealed
-  subtype an explicit discriminator.
 - [KD-22] **A value fixed per enum entry is a constructor property of the enum**, not a
   `when` over its entries in a separate function, so the value is read where the entry is
   declared. A mapping another layer owns, such as a domain enum's UI label or icon, stays
