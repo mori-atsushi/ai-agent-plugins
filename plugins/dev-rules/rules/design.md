@@ -59,9 +59,11 @@ section owns whether a name is accurate.
   performs side effects is named for its role as a service (`…Launcher`, `…Repository`,
   `…Client`, `…Runner`, `…Queue`), not with a name that reads as data or a UI element
   (`…Card`, `…Dialog`, `…Sheet`): a wrapper that starts the Play review flow is
-  `ReviewFlowLauncher`, not `ReviewCard`. A `Boolean` the caller sets to turn a behavior
-  on is named for that switch (`isTipEnabled`), not for an outcome it leads to
-  (`isTipShown`), which reads as a state the code derives from what happened.
+  `ReviewFlowLauncher`, not `ReviewCard`. A class that holds a dependency gets no
+  data-like name either: rename it for its role, or split out a function that takes the
+  value instead. A `Boolean` the caller sets to turn a behavior on is named for that switch
+  (`isTipEnabled`), not for an outcome it leads to (`isTipShown`), which reads as a state
+  the code derives from what happened.
 - [DS-26] **A name says what its value means or what its unit does, not where it is
   used**: `hasEditAction`, not `forEditSheet`. A callback named for the event it handles
   (`onClick`), not for the screen that handles it (`onEditSheet`), is not a use site. For
