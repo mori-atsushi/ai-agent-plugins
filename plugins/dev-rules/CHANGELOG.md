@@ -3,6 +3,13 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.4.1] - 2026-12-18
+
+### Changed
+
+- DS-11: a class that holds a dependency gets no data-like name: rename it for its role,
+  or split out a function that takes the value instead.
+
 ## [2.4.0] - 2026-12-15
 
 ### Added
