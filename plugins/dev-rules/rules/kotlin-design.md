@@ -67,8 +67,10 @@ A reader finds a file by predicting its package from what the file does.
   (including `@Composable`) is a function.
 - [KD-12] **A `suspend` function calls suspend work or implements a suspend API.** Callers
   being `suspend` is not a reason.
-- [KD-13] **A default argument exists only when every production caller uses it**; a preview
-  passes explicit values. A production default that only tests override, such as a
+- [KD-13] **A default argument is a value that works as the parameter's default in meaning**
+  — the usual or neutral case, such as `null` for "none" — **and at least one production
+  caller relies on it.** A default that only previews or tests use is not one: they pass
+  explicit values. A default that production callers use and only tests override, such as a
   `CoroutineDispatcher`, is fine.
 - [KD-14] **A dependency is a constructor parameter or an extension receiver, not a function
   argument**, except as the test-overridden default above.
