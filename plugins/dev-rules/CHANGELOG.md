@@ -3,6 +3,19 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.4.3] - 2026-12-23
+
+### Added
+
+- KD-23: a class that registers itself for events does not implement the callback interface;
+  a private nested class does.
+- KD-24: a value object gets every value when it is created, not through a later `copy()`.
+
+### Changed
+
+- TS-5: a library's own type is substituted with the test double that library publishes,
+  even when its test artifact is not a dependency yet; a hand-written fake is for the rest.
+
 ## [2.4.2] - 2026-12-21
 
 ### Changed

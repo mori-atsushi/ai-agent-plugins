@@ -35,6 +35,11 @@ A reader finds a file by predicting its package from what the file does.
 - [KD-5] **Production visibility is not widened for a test** when testing through the public
   API or extracting a narrower class works. Otherwise widen it and annotate it with
   `@VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)`.
+- [KD-23] **A class that registers itself for events does not implement the callback
+  interface**, such as `DefaultLifecycleObserver`. A `private` nested class implements it and
+  forwards each event to a lambda. Otherwise any holder of the class can call `onStop()`,
+  and receiving the event mixes with acting on it. A class whose whole job is to be that
+  callback implements it directly.
 
 ## Types and models
 
@@ -58,6 +63,10 @@ A reader finds a file by predicting its package from what the file does.
   `when` over its entries in a separate function, so the value is read where the entry is
   declared. A mapping another layer owns, such as a domain enum's UI label or icon, stays
   a `when` in that layer.
+- [KD-24] **A value object gets every value when it is created.** Do not create it and then
+  add a value the creating code already has through `copy()` or a `withX()` function:
+  `createOrder(items, coupon)`, not `createOrder(items).withCoupon(coupon)`.
+  `copy()` is for deriving a changed value from an existing one, such as the next UI state.
 
 ## Function contracts
 
