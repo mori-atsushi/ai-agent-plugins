@@ -3,6 +3,14 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.4.2] - 2026-12-21
+
+### Changed
+
+- KD-13: a default argument is allowed when its value works as the parameter's default in
+  meaning and at least one production caller relies on it, no longer only when every
+  production caller uses it.
+
 ## [2.4.1] - 2026-12-18
 
 ### Changed
