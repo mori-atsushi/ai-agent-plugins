@@ -57,8 +57,11 @@ when one does.
 - [TS-4] **A test uses real implementations by default.** Substitute a dependency only for
   an external system, an expensive operation, logic another module owns, or a
   dependency too complex to construct.
-- [TS-5] **A substitute is a hand-written fake, not a mocking library.** Define the
-  dependency as an interface and implement it for the test (`FakeRepository` for
+- [TS-5] **A substitute is a fake, not a mock from a mocking library.** For a library's own
+  type, use the test double that library publishes, such as AndroidX's
+  `TestLifecycleOwner`: look for its test artifact (`…-testing`, `…-test`) even when the
+  project does not depend on it yet, and add it as a test dependency. Otherwise define the
+  dependency as an interface and write the fake by hand (`FakeRepository` for
   `RepositoryImpl`).
 
 ## Form
