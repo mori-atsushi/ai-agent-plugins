@@ -3,6 +3,14 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.4.4] - 2026-12-24
+
+### Removed
+
+- KD-16: how packages are split and named, by feature or by technical layer first, depends on
+  how the project's modules are cut, so each project states it in its own rules. Its
+  one-concern naming requirement goes with it.
+
 ## [2.4.3] - 2026-12-23
 
 ### Added

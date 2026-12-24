@@ -12,8 +12,6 @@ paths:
 
 A reader finds a file by predicting its package from what the file does.
 
-- [KD-16] **A package holds one concern and is named for it.** Split by domain or feature
-  before technical layer: `tuplet/`, `selection/`, not `model/`, `util/`, `component/`.
 - [KD-17] **A parent package holds the abstract procedure; its child packages hold the
   implementation details.** The parent uses its children; a child does not depend on its
   parent, and packages form no cycle.
