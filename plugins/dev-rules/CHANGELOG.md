@@ -3,6 +3,14 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.4.6] - 2026-12-25
+
+### Changed
+
+- CM-5 and CM-10: implicit behavior a caller depends on goes in the documentation comment;
+  only a workaround or a detail of how the body works goes in an inline comment.
+- CM-6: reworded so that tags and edge cases come after the summary, never alone.
+
 ## [2.4.5] - 2026-12-25
 
 ### Changed
