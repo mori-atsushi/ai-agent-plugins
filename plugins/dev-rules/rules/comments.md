@@ -19,14 +19,12 @@ perspectives:
 
 ## Documentation comments
 
-- [CM-5] **A documentation comment carries only background the code cannot show:** argument
-  conditions (already sorted, non-negative, non-empty), what the return value means,
-  and preconditions the caller must meet. Usually that is no comment or one line. A
-  comment that walks through branches, edge cases, or steps the body makes plain is
-  too long; when the code is hard to follow, simplify the code instead.
-- [CM-6] **A documentation comment that exists opens with a summary of what the code does
-  in the normal case.** A comment on only a property, a return value, or the `null` case
-  is not enough. Write no summary that only restates the name.
+- [CM-5] **A documentation comment says what a caller needs to know:** argument conditions
+  (already sorted, non-negative, non-empty), what the return value means, and
+  preconditions. It does not walk through the branches or steps of the body.
+- [CM-6] **A documentation comment opens with a short summary of the normal case.** Never
+  write only tags, such as `@property` or `@return`, or only an edge case: write the summary
+  plus that. When the whole comment would only restate the name, write none.
 - [CM-7] **A function whose purpose is an action, and that also returns a value, documents
   that value.**
 - [CM-8] **A `null` return or nullable property says when it is `null`**, in addition to the
@@ -36,4 +34,5 @@ perspectives:
 
 ## Inline comments
 
-- [CM-10] **A workaround, or a line whose behavior is not obvious, has an inline comment.**
+- [CM-10] **A workaround, or detailed behavior that is not obvious, is explained in an inline
+  comment**, not in the documentation comment.

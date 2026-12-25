@@ -3,6 +3,16 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.4.5] - 2026-12-25
+
+### Changed
+
+- CM-5: a documentation comment says what a caller needs to know, not how the body works.
+- CM-6: a comment with only tags, or only an edge case, is not allowed; it needs a short
+  summary too. A comment that would only restate the name is not written.
+- CM-10: a workaround or detailed behavior goes in an inline comment, not in the
+  documentation comment.
+
 ## [2.4.4] - 2026-12-24
 
 ### Removed
