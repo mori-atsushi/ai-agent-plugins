@@ -23,7 +23,7 @@ A reader finds a file by predicting its package from what the file does.
 ## Visibility
 
 - [KD-1] **Visibility is no wider than its callers require.** Prefer `private`; widen to
-  `internal` for cross-module access and to `public` only when required.
+  `internal` for other files in the module and to `public` only for another module.
 - [KD-2] **`internal` is not used in the app module or in tests** — nothing outside them
   can reference it; use `private`.
 - [KD-3] **A member of an `internal` or `private` class omits a modifier only when it would
@@ -38,6 +38,9 @@ A reader finds a file by predicting its package from what the file does.
   forwards each event to a lambda. Otherwise any holder of the class can call `onStop()`,
   and receiving the event mixes with acting on it. A class whose whole job is to be that
   callback implements it directly.
+- [KD-25] **A public interface holds only what another module calls.** In-module callers, use
+  cases included, take the `internal` class, or an `internal` interface it also implements
+  when their test needs a fake.
 
 ## Types and models
 
@@ -68,6 +71,10 @@ A reader finds a file by predicting its package from what the file does.
 
 ## Function contracts
 
+- [KD-26] **A `CoroutineScope` is passed to create an object, not to call one**:
+  `createPlayer(scope)`, not `upload(scope)`.
+- [KD-27] **Work that outlives its caller runs in an application-wide `CoroutineScope`** that
+  its class gets in the constructor.
 - [KD-10] **A one-shot result is a `suspend` function, not a `Flow`.** Use `Flow` only where the
   caller needs multiple values over time.
 - [KD-11] **A getter property is a cheap derived value**; expensive or stateful work
@@ -79,8 +86,8 @@ A reader finds a file by predicting its package from what the file does.
   caller relies on it.** A default that only previews or tests use is not one: they pass
   explicit values. A default that production callers use and only tests override, such as a
   `CoroutineDispatcher`, is fine.
-- [KD-14] **A dependency is a constructor parameter or an extension receiver, not a function
-  argument**, except as the test-overridden default above.
+- [KD-14] **A dependency is a constructor or factory parameter, or an extension receiver, not
+  another function's argument**, except as the test-overridden default above.
 
 ## Errors
 

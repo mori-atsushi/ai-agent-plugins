@@ -1,5 +1,5 @@
 ---
-description: Android threading and keeping the Activity out of longer-lived objects
+description: Android threading, keeping the Activity out of longer-lived objects, and which Android types pass between layers
 perspectives:
   - design
 paths:
@@ -23,3 +23,5 @@ Applies to Android code only; a path glob cannot narrow further than Kotlin.
   `repeatOnLifecycle`, or a composition effect reading `LocalActivity`. The longer-lived
   object exposes that there is work to do (a `StateFlow`) and takes back the result as a
   plain value, such as an enum.
+- [AN-4] **A `Uri`, `File`, or `Bitmap` is data under DS-33; a `Context` is not.** The caller
+  does not change or recycle a `Bitmap` it passed.

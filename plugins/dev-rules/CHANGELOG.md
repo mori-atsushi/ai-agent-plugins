@@ -3,6 +3,24 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.5.0] - 2026-12-26
+
+### Added
+
+- DS-31 to DS-34: how another module's data is reached, when a use case exists, only data is
+  exchanged between UI, domain, and data, and an object gets its dependencies when it is
+  created. AN-4 says which Android types are data.
+- KD-26: a `CoroutineScope` is passed to create an object, not to call one.
+- KD-25: a public interface holds only what another module calls.
+- KD-27: work that outlives its caller runs in an application-wide scope.
+
+### Changed
+
+- DS-1: what a UI control does to a value is decided outside the repository.
+- KD-1: `internal` is for other files in the module, not for other modules.
+- KD-14: a factory parameter may be a dependency too.
+- PS-2: a failed read uses a default when it can do no harm, and stops the work otherwise.
+
 ## [2.4.6] - 2026-12-25
 
 ### Changed

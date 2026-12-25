@@ -13,7 +13,8 @@ paths:
 - [DS-1] **Business logic and UI concerns live in their own layers.** Computation, rules,
   and state stay out of UI and view-model code (layout math lives in its layout
   owner, not a UI component); UI concerns stay out of domain models; business-rule
-  validation lives outside a repository.
+  validation lives outside a repository, and so does what a UI control does to a value
+  (`saveSetting(setting)`, not `toggleMute()`).
 - [DS-2] **Dependencies preserve architectural boundaries.** Domain modules do not import UI
   modules, API modules do not import their implementation modules, and public
   signatures do not expose implementation-only dependencies.
@@ -23,6 +24,15 @@ paths:
   of the main source set.
 - [DS-5] **Use cases depend on domain abstractions, not infrastructure.** A repository
   returns resolved data, not resource IDs, file paths, or framework contexts.
+- [DS-31] **Another module's data is reached only through its public repository or a use
+  case.**
+- [DS-32] **A use case combines repositories or stores, or holds real logic.** When it would
+  only forward to one repository, the caller takes the repository.
+- [DS-33] **Calls between UI, domain, and data carry only data**, even inside one module: no
+  callbacks, lazy values, or objects with a lifecycle. A returned stream of data is fine, and
+  so is a function passed to a pure helper such as `map`.
+- [DS-34] **An object gets its dependencies when it is created, not in later calls**, and lives
+  no longer than they do.
 
 ## Boundaries
 

@@ -1,5 +1,5 @@
 ---
-description: Persisted data — keeping it intact on failure, stopping instead of a fallback, atomic writes, the store as the single source of truth, and stable stored names
+description: Persisted data — keeping it intact on failure, when a failed read may use a default, atomic writes, the store as the single source of truth, and stable stored names
 perspectives:
   - design
 paths:
@@ -15,11 +15,15 @@ missing, is exempt from PS-1 and PS-2.
 - [PS-1] **Never delete, reset, or overwrite stored data to recover from a failure**,
   such as a corrupted file, a failed migration, or a parse error: no corruption handler
   that empties the file, no destructive migration fallback, no delete-and-recreate.
-- [PS-2] **When stored data cannot be read, report the failure and do not start or
-  continue the work that depends on it**, rather than go on with a fallback such as a
-  default or an empty value, which then acts on data that is not the user's or
-  overwrites theirs at the next write. A value never written is absent, not unreadable,
-  and may default.
+- [PS-2] **When stored data cannot be read, use a default only if it can do no harm.** Log
+  the failure either way.
+  - **No harm** (a volume, a sort order): use the default, but never save it.
+  - **Harm**: stop the work that needs the data and report the failure. For example:
+    - The user's content would look empty, and the next save would overwrite it.
+    - Something the user turned off would happen, such as sending usage data.
+    - The user would be charged again, or lose what they paid for.
+
+  A value never written is not a failure: use its default.
 - [PS-3] **A write leaves the old state or the new one, never a mix**: one transaction,
   or write a temporary file and rename it over the old one.
 - [PS-4] **The store is the single source of truth.** Write to it and observe it; hold
