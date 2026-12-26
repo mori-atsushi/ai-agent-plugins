@@ -61,6 +61,12 @@ growth. **Net growth without a replacement is 🟠 High.** State what to cut.
    works: path rule < skill < on-demand reference < always-on file. A module-only
    rule belongs in that module's rule.
 2. **One source for each instruction.** Other files cite it rather than copying it.
+   **Dependencies point one way.** A file depends on another when its reader cannot act
+   without opening the other. Two files never depend on each other. Choose the one that
+   keeps the dependency. In the other, write the action its reader needs in a sentence or
+   two, which is not a copy. If that takes more, move the shared content into a file that
+   both depend on. A link to related reading, which a reader can skip, is not a dependency
+   and may point either way.
 3. **Progressive disclosure.** Workflow-only detail sits behind a skill or in
    `references/`, not an always-on file.
    A file that every run of a skill must read is part of that skill: inline it when it

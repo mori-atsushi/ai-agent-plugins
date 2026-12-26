@@ -3,6 +3,13 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.6.1] - 2026-12-26
+
+### Changed
+
+- Harness perspective item 2: dependencies between harness files point one way. Two files
+  that each need the other to be acted on are a finding; a skippable related link is not.
+
 ## [2.6.0] - 2026-12-26
 
 ### Changed
