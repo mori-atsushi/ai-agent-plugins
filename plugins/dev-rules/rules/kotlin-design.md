@@ -38,9 +38,11 @@ A reader finds a file by predicting its package from what the file does.
   forwards each event to a lambda. Otherwise any holder of the class can call `onStop()`,
   and receiving the event mixes with acting on it. A class whose whole job is to be that
   callback implements it directly.
-- [KD-25] **A public interface holds only what another module calls.** In-module callers, use
-  cases included, take the `internal` class, or an `internal` interface it also implements
-  when their test needs a fake.
+- [KD-25] **A public interface holds only what another module calls.** A member may land
+  before its caller when an open issue or plan adds that caller soon, the signature alone
+  shows how it is used, and it is not shaped to that caller's internals. In-module callers,
+  use cases included, take the `internal` class, or an `internal` interface it also
+  implements when their test needs a fake.
 
 ## Types and models
 

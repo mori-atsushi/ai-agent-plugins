@@ -3,6 +3,13 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.5.1] - 2026-12-26
+
+### Changed
+
+- SM-2: a function, type, or property may land before its caller when the caller is planned
+  soon and the use is clear from the signature. KD-25 allows the same in a public interface.
+
 ## [2.5.0] - 2026-12-26
 
 ### Added
