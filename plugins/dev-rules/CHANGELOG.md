@@ -3,6 +3,25 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.6.0] - 2026-12-26
+
+### Changed
+
+- The rules are shorter and meant to give the same verdicts: self-evident sentences and
+  copies of another rule are gone, and an exception is written as part of the rule's own
+  condition where possible. For example, KC-3 asks an expression-body function for its return
+  type, in place of every function "except a block-body function returning `Unit`".
+- Wording that could be read two ways now has one reading: small value types and enums count
+  toward GN-8's one class per file; in the app module a declaration other files use is
+  `public` (KD-2); a member does not repeat its class's `internal` (KD-3); a handler for
+  `Throwable` is fine when it rethrows (DS-10).
+
+### Removed
+
+- Merged into another rule: CM-2 into CM-1, CM-7 into CM-8, DS-25 into DS-20, DS-28 into
+  DS-18, KD-26 into KD-14, and TS-11 into TS-10.
+- KC-2 (a value without reassignment is a `val`): self-evident.
+
 ## [2.5.1] - 2026-12-26
 
 ### Changed

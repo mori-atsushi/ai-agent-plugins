@@ -24,7 +24,7 @@ Each file in `rules/` declares in its frontmatter what it covers:
 
 ```markdown
 ---
-description: Kotlin idioms — named arguments, val, function form, null checks, @property docs, and file and nested-class layout
+description: Kotlin idioms — named arguments, function form, null checks, Boolean names, @property docs, and file and nested-class layout
 perspectives:
   - readability
 paths:

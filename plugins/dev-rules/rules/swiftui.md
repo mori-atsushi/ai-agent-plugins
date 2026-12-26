@@ -8,16 +8,14 @@ paths:
 
 # SwiftUI Rules
 
-Applies to SwiftUI `View` code only; a path glob cannot narrow further than Swift.
+Applies to SwiftUI `View` code only.
 
 ## Previews
 
 - [SU-1] **A view that loads its state through a model, repository, or service renders
   through a view that takes plain values.** The outer view holds the model (`@State`,
-  `.task { await model.load() }`) and passes what it shows to a separate view in the
-  same file that takes the values alone (`[Item]`, not the model or a repository). A
-  nested one is `fileprivate` so a file-scope `#Preview` reaches it. Local UI state
-  (a toggle, focus, text being typed) needs no split.
-- [SU-2] **A `#Preview` renders that value-taking view with literal values**, not the
-  loading view over a stub repository or model written only for the preview: the
-  arguments alone show each state (empty, one row, many).
+  `.task { await model.load() }`) and passes what it shows (`[Item]`, not the model) to a
+  separate view in the same file, `fileprivate` when nested.
+- [SU-2] **A `#Preview` renders that value-taking view with literal values**, not the loading
+  view over a stub written only for the preview. The arguments alone then show each state
+  (empty, one row, many).

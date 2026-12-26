@@ -1,5 +1,5 @@
 ---
-description: Kotlin idioms — named arguments, val, function form, null checks, Boolean names, @property docs, and file and nested-class layout
+description: Kotlin idioms — named arguments, function form, null checks, Boolean names, @property docs, and file and nested-class layout
 perspectives:
   - readability
 paths:
@@ -10,15 +10,12 @@ paths:
 
 ## Call sites
 
-- [KC-1] **Swappable same-typed arguments are named.** Use named arguments when a reader
-  could swap two or more positional values of the same type. Obvious conventions
-  such as `Offset(x, y)` stay positional.
+- [KC-1] **Same-typed arguments a reader could swap by mistake are named.** Ones in a known
+  order, such as `Offset(x, y)`, stay positional.
 
-## Values and functions
+## Functions
 
-- [KC-2] **A value without reassignment is a `val`.**
-- [KC-3] **A function declares its return type**, except a block-body function returning
-  `Unit`.
+- [KC-3] **An expression-body function declares its return type.**
 - [KC-4] **A single-expression function uses an expression body.**
 - [KC-5] **No local functions**: extract to a private function or a separate class.
 - [KC-6] **A lambda that only calls a constructor is a constructor reference** (`::Foo`).
@@ -26,15 +23,14 @@ paths:
 
 ## Naming
 
-- [KC-12] **A `Boolean` property, parameter, or function reads as an assertion.** Any of
-  these forms is fine:
+- [KC-12] **A `Boolean` property, parameter, or function reads as an assertion**, in one of
+  these forms:
   - a predicate prefix: `isEmpty`, `hasNext`, `canUndo`, `shouldRetry`
   - a third-person verb: `handlesBack`, `containsKey(…)`
-  - one of these bare state adjectives or participles: `enabled`, `visible`, `selected`,
-    `checked`, `expanded`, `closed`
+  - one of these bare words: `enabled`, `visible`, `selected`, `checked`, `expanded`,
+    `closed`. Any other adjective or participle takes a prefix (`isSilent`).
 
-  Not a bare noun or an imperative (`editMode`, `refresh`). Any other adjective or
-  participle takes a predicate prefix (`isSilent`, `isRelinkRequired`).
+  Not a bare noun or an imperative (`editMode`, `refresh`).
 
 ## Comments
 
@@ -43,11 +39,9 @@ paths:
 
 ## Files and classes
 
-- [KC-9] **`XxxExt.kt` holds extensions on `Xxx`.** A `public` or `internal` extension on
-  another receiver goes in a file named for that receiver; a `private` one may stay
-  in the file that uses it.
-- [KC-10] **Sealed subtypes nest inside their sealed type** unless one is large enough that
-  nesting hurts readability; then it is top-level in its own file and imported by
-  name. One hierarchy does not mix both arrangements.
-- [KC-11] **A nested class is `private` rather than `inner`** unless it needs its outer
-  instance.
+- [KC-9] **A `public` or `internal` extension lives in a file named for its receiver**, such
+  as `XxxExt.kt` for `Xxx`. A `private` one may live in the file that uses it.
+- [KC-10] **A sealed hierarchy is either all nested in its sealed type or all top-level**, one
+  file per subtype. Nest by default; go top-level when a subtype is too large to nest
+  readably.
+- [KC-11] **A nested class is `inner` only when it needs its outer instance.**
