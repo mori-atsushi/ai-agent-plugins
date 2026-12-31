@@ -3,6 +3,16 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.8.0] - 2026-12-31
+
+### Changed
+
+- CD-2: a composable that draws UI takes loaded values, never their source, such as a
+  `ViewModel` or repository; before, only a `Flow` was ruled out. A coordinator, which draws
+  nothing and only passes the values on, may take one.
+- CC-8: the preview exception is for a coordinator, not for any screen wired to a
+  `ViewModel` or navigation.
+
 ## [2.7.0] - 2026-12-31
 
 ### Added
