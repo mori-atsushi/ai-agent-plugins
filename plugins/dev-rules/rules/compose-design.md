@@ -15,8 +15,10 @@ Applies to `@Composable` code only.
 - [CD-1] **A composable takes an upstream model only when it uses most of it.** Otherwise the
   caller converts to a narrower data class. When a composable branches on a combination of
   unrelated fields, it takes a sealed type with one case per branch.
-- [CD-2] **A composable that draws UI takes collected state, not a `Flow`.** A
-  `remember*State` factory or an effect draws nothing, so it may take one.
+- [CD-2] **A composable that draws UI takes loaded values, never their source**, such as a
+  `ViewModel`, repository, DataStore, Room DAO, or `Flow`. One that draws nothing may take a
+  source: a coordinator, which only passes the values on, a `remember*State` factory, or an
+  effect.
 - [CD-8] **Three or more callbacks for one component or item that a composable only hands
   down to a child become one action**: `onXAction: (XAction) -> Unit` over a sealed
   `XAction`, so a new action adds a subtype, not a parameter on every layer. Callbacks for

@@ -55,9 +55,9 @@ Applies to Compose UI code only: composables and the classes they use.
 
 ## Previews
 
-- [CC-8] **A composable that draws something of its own has a preview**, unless it is a screen
-  wired to a ViewModel or navigation. A private one may appear in the preview of the
-  composable that uses it instead. A composable that only arranges its callers' slots draws
-  nothing of its own.
+- [CC-8] **A composable that draws something of its own has a preview.** A private one may
+  appear in the preview of the composable that uses it instead. A coordinator, which only
+  passes values from a `ViewModel` or navigation on, needs none, nor does a composable that
+  only arranges its callers' slots.
 - [CC-9] **A preview is `private` and named `<ComposableName>Preview`**, or
   `<ComposableName><Variant>Preview`.
