@@ -8,7 +8,7 @@ paths:
 
 # Jetpack Compose Conventions
 
-Applies to `@Composable` code only.
+Applies to Compose UI code only: composables and the classes they use.
 
 ## Files
 
@@ -30,6 +30,9 @@ Applies to `@Composable` code only.
   `HandleBackPress`.
 - [CC-5] **A design-system component has no app or brand prefix**: `DropdownMenu`, not
   `AcmeDropdownMenu`.
+- [CC-12] **A class that is not a UI element does not have a name that reads like a
+  composable**, such as one ending in `Layout`, `Row`, or `Button`: a class that computes
+  positions is `GridGeometry`, not `GridLayout`.
 - [CC-10] **A composable's `Boolean` parameter uses the name from the Material component it
   resembles**: `enabled`, `checked`, `isError`, not `isEnabled`. One with no Material
   counterpart follows [KC-12](kotlin-convention.md).
