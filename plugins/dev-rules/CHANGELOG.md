@@ -3,6 +3,12 @@
 All notable changes to `dev-rules` (formerly `review-perspectives`) are documented in
 this file.
 
+## [2.7.0] - 2026-12-31
+
+### Added
+
+- CC-12: a class that is not a UI element does not have a name that reads like a composable.
+
 ## [2.6.1] - 2026-12-26
 
 ### Changed
